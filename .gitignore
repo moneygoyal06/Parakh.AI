@@ -1,0 +1,45 @@
+﻿# Environment variables
+.env
+*.env
+!.env.example
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python / Backend
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+*.sqlite3
+*.db
+
+# Storage / Temp files
+backend/storage/images/*
+!backend/storage/images/.gitkeep
+backend/storage/crops/*
+!backend/storage/crops/.gitkeep
+backend/storage/reports/*
+!backend/storage/reports/.gitkeep
+scratch/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

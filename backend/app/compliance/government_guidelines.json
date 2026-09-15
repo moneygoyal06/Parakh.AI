@@ -1,0 +1,34 @@
+{
+  "version": "IN-OFFLINE-GOV-GUIDANCE-2026-09-DRAFT",
+  "status": "OFFLINE_GUIDANCE_REQUIRES_LEGAL_REVIEW",
+  "sources": [
+    {"authority":"FSSAI","title":"FoSCoS — Food Safety Compliance System","url":"https://foscos.fssai.gov.in/"},
+    {"authority":"BIS","title":"BIS Care App — licence and CRS R-number verification","url":"https://www.bis.gov.in/bis-apps/?lang=en"},
+    {"authority":"Department of Consumer Affairs","title":"Legal Metrology overview — mandatory package declarations","url":"https://consumeraffairs.gov.in/pages/legal-metrology-overview"}
+  ],
+  "legal_metrology": [
+    {"field":"manufacturer","label":"manufacturer/packer/importer name and address","format":"identity_address","reference":"DCA-LM-3.2(i)"},
+    {"field":"product_name","label":"common or generic commodity name","format":"text","reference":"DCA-LM-3.2(iii)"},
+    {"field":"net_quantity","label":"net quantity in standard unit","format":"quantity","reference":"DCA-LM-3.2(iv)"},
+    {"field":"date_information","label":"month and year of manufacture","format":"date_text","reference":"DCA-LM-3.2(v)"},
+    {"field":"mrp","label":"MRP inclusive of all taxes","format":"currency","reference":"DCA-LM-3.2(vii)"},
+    {"field":"consumer_information","label":"consumer-care details","format":"consumer_contact","reference":"DCA-LM-3.2(viii)"},
+    {"field":"unit_sale_price","label":"unit sale price","format":"currency","reference":"DCA-LM-3.2(x)"},
+    {"field":"country_of_origin","label":"country of origin","format":"text","reference":"DCA-LM-3.2(ii)","when":{"is_imported":true}},
+    {"field":"size_or_dimensions","label":"relevant size/dimensions","format":"text","reference":"DCA-LM-3.2(ix)","when":{"size_relevant":true}}
+  ],
+  "food_fssai": [
+    {"field":"fssai_license_number","label":"FSSAI licence/registration number","format":"fssai_license","reference":"FSSAI-FoSCoS-LICENCE"},
+    {"field":"ingredients","label":"ingredient list","format":"text","reference":"FSSAI-LABELLING-INGREDIENTS"},
+    {"field":"nutrition_information","label":"nutrition information","format":"text","reference":"FSSAI-LABELLING-NUTRITION"},
+    {"field":"vegetarian_nonvegetarian_symbol","label":"vegetarian/non-vegetarian declaration","format":"veg_symbol","reference":"FSSAI-LABELLING-VEG-NONVEG"},
+    {"field":"batch_number","label":"batch/lot/code number","format":"text","reference":"FSSAI-LABELLING-BATCH"},
+    {"field":"best_before_or_expiry","label":"date marking (best before/use by/expiry)","format":"date_text","reference":"FSSAI-LABELLING-DATE"},
+    {"field":"allergen_information","label":"allergen declaration","format":"text","reference":"FSSAI-LABELLING-ALLERGEN","when":{"has_allergen":true}}
+  ],
+  "bis": [
+    {"field":"bis_scheme","label":"BIS scheme","format":"bis_scheme","reference":"BIS-CARE-VERIFY"},
+    {"field":"bis_license_number","label":"BIS CM/L licence number or CRS R-number","format":"bis_id","reference":"BIS-CARE-VERIFY"},
+    {"field":"bis_standard","label":"applicable Indian Standard / product standard","format":"text","reference":"BIS-CARE-KNOW-YOUR-STANDARD"}
+  ]
+}

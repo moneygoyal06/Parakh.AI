@@ -1,0 +1,114 @@
+{
+  "version": "LMPC-2011-AMENDED-2021",
+  "name": "Legal Metrology (Packaged Commodities) Rules, 2011 Compliance Ruleset",
+  "rules": [
+    {
+      "id": "LM001",
+      "title": "Manufacturer & Packer Details",
+      "statutory_reference": "Rule 6(1)(a) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Identity",
+      "expected": "Name and complete postal address of the manufacturer or packer",
+      "description": "Every package shall bear the name and complete address of the manufacturer or packer. Mere brand name without postal address is prohibited."
+    },
+    {
+      "id": "LM002",
+      "title": "Generic Commodity Name",
+      "statutory_reference": "Rule 6(1)(b) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Identity",
+      "expected": "Generic or common commodity name (e.g., Potato Chips, Wheat Flour, Biscuits)",
+      "description": "The common or generic name of the commodity contained in the package must be prominently declared. Brand name alone does not satisfy this statutory rule."
+    },
+    {
+      "id": "LM003",
+      "title": "Net Quantity Declaration",
+      "statutory_reference": "Rule 6(1)(c) & Rule 12 of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Metrology",
+      "expected": "Valid positive numeric quantity declared in standard metric units (mg, g, kg, ml, L, cm, m, mm, Nos)",
+      "description": "The net quantity of the commodity must be stated in terms of standard unit of weight or measure or number. Non-standard symbols or negative/zero values are illegal."
+    },
+    {
+      "id": "LM004",
+      "title": "Month & Year of Manufacture / Packing",
+      "statutory_reference": "Rule 6(1)(d) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Traceability",
+      "expected": "Both Month and Year of manufacture or packing (e.g. PKD 08/2026, MFD AUG 2026)",
+      "description": "The month and year in which the commodity is manufactured or pre-packed or imported must be declared. Declaration of only year or only month is rejected."
+    },
+    {
+      "id": "LM005",
+      "title": "Maximum Retail Price (MRP)",
+      "statutory_reference": "Rule 6(1)(e) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Consumer Pricing",
+      "expected": "Maximum Retail Price (MRP) in Indian Rupees inclusive of all taxes",
+      "description": "Retail sale price of the package shall clearly state 'Maximum Retail Price' or 'MRP' followed by currency and value, and the mandatory phrase 'inclusive of all taxes' or 'incl. of all taxes'. Labels stating 'Selling Price' or 'Offer Price' without statutory MRP are non-compliant."
+    },
+    {
+      "id": "LM006",
+      "title": "Consumer Care Information",
+      "statutory_reference": "Rule 6(1)(g) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Consumer Protection",
+      "expected": "Consumer care postal address and at least one contact channel (phone number or email address)",
+      "description": "Name, address, telephone number, and email address (if available) of the person who can be contacted by the consumer in case of complaints or queries."
+    },
+    {
+      "id": "LM007",
+      "title": "Imported Product Declarations",
+      "statutory_reference": "Rule 6(1)(a) & Rule 6(1)(d) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Critical",
+      "category": "Imports",
+      "expected": "Importer name, complete postal address in India, and Country of Origin",
+      "description": "For imported packages, the name and address of the importer, country of origin or manufacture, and month/year of import are statutory requirements."
+    },
+    {
+      "id": "LM008",
+      "title": "Best Before / Expiry Date",
+      "statutory_reference": "Rule 6(1)(f) & Government Food Safety Labelling Guidelines",
+      "severity": "Critical",
+      "category": "Consumer Safety",
+      "expected": "Best before date or expiry date for food, edible, and perishable commodities",
+      "description": "Mandatory for all packaged food, snacks, bakery, beverages, and perishable items. Non-food commodities (e.g. shampoo, soap, steel bottles) are exempt."
+    },
+    {
+      "id": "LM009",
+      "title": "Unit Sale Price (USP)",
+      "statutory_reference": "Rule 6(1)(j) of Legal Metrology (Packaged Commodities) Rules, 2011 (2021 Amendment)",
+      "severity": "Major",
+      "category": "Consumer Pricing",
+      "expected": "Unit Sale Price (e.g. ₹X per g/kg/ml/L/piece) declared on packages exceeding statutory thresholds",
+      "description": "Unit sale price shall be declared on packages where net quantity is more than standard thresholds (e.g., net qty > 100g/ml or > 1kg/L), rounded off to the nearest two decimal places."
+    },
+    {
+      "id": "LM010",
+      "title": "Size & Dimensions Declaration",
+      "statutory_reference": "Rule 6(1)(h) of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Major",
+      "category": "Specifications",
+      "expected": "Size or dimension specifications (e.g. S/M/L/XL or length × width in cm/m) for applicable categories",
+      "description": "Applicable for commodities like garments, bedsheets, mattresses, textiles, footwear, and furniture sold by dimensions or sizes."
+    },
+    {
+      "id": "LM011",
+      "title": "Principal Display Panel (PDP) Coverage",
+      "statutory_reference": "Rule 7 of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Major",
+      "category": "Display Standards",
+      "expected": "Prominent display of commodity name, net quantity, and MRP on the Principal Display Panel",
+      "description": "Mandatory declarations must be clearly legible and grouped on the principal display panel where consumers can view them easily upon retail display."
+    },
+    {
+      "id": "LM012",
+      "title": "Statutory Minimum Font Size",
+      "statutory_reference": "Rule 8 & Table 1 of Legal Metrology (Packaged Commodities) Rules, 2011",
+      "severity": "Major",
+      "category": "Legibility",
+      "expected": "Numeral and letter height conforming to Principal Display Area statutory minimums",
+      "description": "Height of numerals and letters: Area <= 50 cm²: min 1.0 mm; 50–100 cm²: min 1.5 mm; 100–500 cm²: min 2.0 mm; > 500 cm²: min 4.0 mm."
+    }
+  ]
+}

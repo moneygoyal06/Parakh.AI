@@ -1,0 +1,28 @@
+{
+  "rule_set_id": "IN-LMPC-DRAFT-2026-09", "status": "DRAFT_NOT_LEGALLY_REVIEWED", "jurisdiction": "IN", "as_of": "2026-09-06", "owner": "PARAKH legal-metrology governance board", "approval": {"required": true, "approved_by": null, "approved_at": null, "review_due": null},
+  "sources": [{"id":"LMA-2009","title":"Legal Metrology Act, 2009","url":"https://www.indiacode.nic.in/handle/123456789/13349?locale=en"},{"id":"LMPC-2011","title":"Legal Metrology (Packaged Commodities) Rules, 2011 and amendments","url":"https://consumeraffairs.nic.in/whats-new-0"},{"id":"LMPC-2023-QR","title":"Legal Metrology (Packaged Commodities) Amendment Rules, 2023","url":"https://consumeraffairs.nic.in/sites/default/files/uploads/legal-metrology-acts-rules/2023.6.23%20QR%20Code%20PCR%20amendment.pdf"}],
+  "applicability_exceptions": [
+    {"id":"EXC-INDUSTRIAL","when":{"consumer_type":"industrial"},"outcome":"OUT_OF_SCOPE_REVIEW","reason":"Industrial-consumer status needs documentary verification."},
+    {"id":"EXC-INSTITUTIONAL","when":{"consumer_type":"institutional"},"outcome":"OUT_OF_SCOPE_REVIEW","reason":"Institutional-consumer status needs documentary verification."},
+    {"id":"EXC-OVER-25","when":{"quantity_over":25,"unit_group":"mass_or_volume"},"outcome":"OUT_OF_SCOPE_REVIEW","reason":"Package is over the generally applicable 25 kg/25 L threshold; applicability requires reviewer confirmation."},
+    {"id":"EXC-BULK-50","when":{"category_in":["Cement","Fertilizer","Agricultural Produce"],"quantity_over":50,"unit_group":"mass"},"outcome":"OUT_OF_SCOPE_REVIEW","reason":"Bulk category/threshold exception must be verified by reviewer."}
+  ],
+  "base_declarations": [
+    {"field":"manufacturer","label":"name and address of manufacturer, packer, or importer","rule_reference":"LMPC-R6(1)(a)","required":true,"format":"identity_address"},
+    {"field":"product_name","label":"common or generic name of the commodity","rule_reference":"LMPC-R6(1)(b)","required":true,"format":"text"},
+    {"field":"net_quantity","label":"net quantity in standard unit","rule_reference":"LMPC-R6(1)(d)","required":true,"format":"quantity"},
+    {"field":"date_information","label":"month and year of manufacture/pack/import, as applicable","rule_reference":"LMPC-R6(1)(f)","required":true,"format":"date_text"},
+    {"field":"mrp","label":"maximum retail price inclusive of all taxes","rule_reference":"LMPC-R6(1)(e)","required":true,"format":"currency"},
+    {"field":"consumer_information","label":"consumer-care name, address, telephone number and e-mail address","rule_reference":"LMPC-R6(1)(g)","required":true,"format":"consumer_contact"}
+  ],
+  "categories": {
+    "Packaged Food":{"extra":[{"field":"best_before_or_expiry","label":"best-before/use-by/expiry information where the commodity may become unfit for human consumption","rule_reference":"LMPC-R6(1)(f)","required":false,"when":{"perishable":true},"format":"date_text"}],"specialist_pack":"FSSAI_LABEL_REVIEW"},
+    "Beverages":{"extra":[],"specialist_pack":"FSSAI_LABEL_REVIEW"}, "Cosmetics and Personal Care":{"extra":[],"specialist_pack":"COSMETICS_RULES_REVIEW"}, "Household Cleaning":{"extra":[],"specialist_pack":null},
+    "Electronics":{"extra":[{"field":"qr_code_present","label":"QR-code instruction where permitted electronic-product information is supplied by QR code","rule_reference":"LMPC-R6(1)(a)/(b), 2023 amendment","required":false,"when":{"uses_qr_declarations":true},"format":"boolean"}],"specialist_pack":"ELECTRONICS_EWASTE_BIS_REVIEW"},
+    "Medical Devices":{"extra":[],"specialist_pack":"MEDICAL_DEVICE_RULES_REVIEW"},
+    "Garments":{"extra":[{"field":"size","label":"size declaration where applicable","rule_reference":"LMPC-R26/category-specific review","required":false,"when":{"size_applicable":true},"format":"text"}],"specialist_pack":"APPAREL_RULES_REVIEW"},
+    "Footwear":{"extra":[{"field":"size","label":"size declaration where applicable","rule_reference":"LMPC-R26/category-specific review","required":false,"when":{"size_applicable":true},"format":"text"}],"specialist_pack":"APPAREL_RULES_REVIEW"},
+    "Toys":{"extra":[],"specialist_pack":"TOY_SAFETY_BIS_REVIEW"}, "Stationery":{"extra":[],"specialist_pack":null}, "Homeware":{"extra":[],"specialist_pack":null},
+    "Cement":{"extra":[],"specialist_pack":"CEMENT_BIS_REVIEW"}, "Fertilizer":{"extra":[],"specialist_pack":"FERTILIZER_CONTROL_ORDER_REVIEW"}, "Agricultural Produce":{"extra":[],"specialist_pack":null}, "Tobacco Products":{"extra":[],"specialist_pack":"TOBACCO_HEALTH_WARNING_REVIEW"}
+  }
+}
