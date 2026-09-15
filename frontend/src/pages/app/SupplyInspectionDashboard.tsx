@@ -45,19 +45,29 @@ const BORDER = "#D9E2EC";
 
 function RiskPill({ level, score }: { level?: string | null; score?: number | null }) {
   const norm = (level || "LOW").toUpperCase();
-  const map: Record<string, { pillClass: string; label: string }> = {
-    HIGH: { pillClass: "pill-danger px-2.5 py-1 text-xs", label: "HIGH RISK" },
-    CRITICAL: { pillClass: "pill-danger px-2.5 py-1 text-xs", label: "CRITICAL RISK" },
-    MEDIUM: { pillClass: "pill-warning px-2.5 py-1 text-xs", label: "MEDIUM RISK" },
-    LOW: { pillClass: "pill-success px-2.5 py-1 text-xs", label: "LOW RISK" },
-    NEEDS_REVIEW: { pillClass: "pill-info px-2.5 py-1 text-xs", label: "NEEDS REVIEW" },
-  };
+  // Show only HIGH RISK and LOW RISK
+  const isHigh =
+    norm === "HIGH" ||
+    norm === "CRITICAL" ||
+    norm === "MEDIUM" ||
+    (score !== undefined && score !== null && score >= 50);
 
-  const item = map[norm] || map.LOW;
+  if (isHigh) {
+    return (
+      <span className="inline-flex items-center gap-1.5 font-bold pill-danger px-3 py-1 text-xs rounded-full shadow-2xs">
+        <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+        <span>HIGH RISK</span>
+        {score !== null && score !== undefined && (
+          <span className="opacity-90 font-mono text-[11px]">({score})</span>
+        )}
+      </span>
+    );
+  }
+
   return (
-    <span className={`inline-flex items-center gap-1.5 font-bold ${item.pillClass}`}>
-      <span className="w-1.5 h-1.5 rounded-full bg-current" />
-      <span>{item.label}</span>
+    <span className="inline-flex items-center gap-1.5 font-bold pill-success px-3 py-1 text-xs rounded-full shadow-2xs">
+      <span className="w-2 h-2 rounded-full bg-emerald-600" />
+      <span>LOW RISK</span>
       {score !== null && score !== undefined && (
         <span className="opacity-90 font-mono text-[11px]">({score})</span>
       )}
@@ -602,18 +612,6 @@ export default function SupplyInspectionDashboard() {
                             <div className="text-[11px] text-slate-500 font-mono mt-0.5">
                               {prod.product_id} &bull; {prod.file_name}
                             </div>
-                            {prod.priority_reasons && prod.priority_reasons.length > 0 && (
-                              <div className="flex flex-wrap items-center gap-1 mt-1">
-                                {prod.priority_reasons.map((reason, rIdx) => (
-                                  <span
-                                    key={rIdx}
-                                    className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200"
-                                  >
-                                    ⚠ {reason}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
                           </div>
                         </div>
                       </td>
@@ -758,6 +756,34 @@ export default function SupplyInspectionDashboard() {
 
               {/* Right Column: Findings, Risk Reasons, and Inspector Decisions */}
               <div className="md:col-span-5 p-6 space-y-5 bg-white overflow-y-auto">
+                {/* Statutory Flagged Inconsistencies / Priority Reasons */}
+                {selectedProduct.priority_reasons && selectedProduct.priority_reasons.length > 0 && (
+                  <div className="solid-card p-4 rounded-xl space-y-2.5 bg-rose-50/70 border border-rose-200">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-rose-900 flex items-center gap-1.5">
+                        <AlertTriangle size={14} className="text-rose-600" /> Statutory Inconsistencies ({selectedProduct.priority_reasons.length})
+                      </span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-200 text-rose-800">
+                        Flagged For Review
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {selectedProduct.priority_reasons.map((reason, rIdx) => {
+                        const cleanReason = reason.replace(/^⚠+\s*/, "");
+                        return (
+                          <span
+                            key={rIdx}
+                            className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-rose-900 border border-rose-200 shadow-2xs flex items-center gap-1"
+                          >
+                            <span className="text-rose-500 font-bold">⚠</span>
+                            <span>{cleanReason}</span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {/* Explainable Risk Score Breakdown */}
                 {selectedProduct.score_breakdown && (
                   <div className="solid-card p-4 rounded-xl space-y-2.5">

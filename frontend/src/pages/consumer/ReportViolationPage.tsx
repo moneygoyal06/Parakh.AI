@@ -28,6 +28,7 @@ import {
   ShieldAlert,
   Map,
   ExternalLink,
+  ArrowLeft,
 } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { consumerReportsService } from "../../services/consumerReportsService";
